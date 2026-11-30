@@ -39,6 +39,7 @@ public final class ReimbursementRepository: CoreDataRepository {
         status: ReimbursementStatus,
         date: Date? = nil,
         title: String? = nil,
+        notes: String? = nil,
         category: CategoryEntity
     ) throws -> ReimbursementEntity {
 
@@ -51,6 +52,7 @@ public final class ReimbursementRepository: CoreDataRepository {
         reimbursement.destinationVault = destinationVault
         reimbursement.status = status.rawValue
         reimbursement.title = title
+        reimbursement.notes = notes
         reimbursement.destinationCategory = category
 
         try save()
