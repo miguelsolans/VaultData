@@ -28,6 +28,12 @@ public final class DashboardRepository: CoreDataRepository {
         return dashboard
     }
     
+    public func getAll() throws -> [DashboardEntity] {
+        let request: NSFetchRequest<DashboardEntity> = DashboardEntity.fetchRequest()
+        
+        return try fetchAll(request)
+    }
+    
     public func get(by id: UUID) throws -> DashboardEntity? {
         let request: NSFetchRequest<DashboardEntity> = DashboardEntity.fetchRequest()
         request.fetchLimit = 1
