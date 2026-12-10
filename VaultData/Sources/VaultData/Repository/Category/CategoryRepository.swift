@@ -290,9 +290,7 @@ public final class CategoryRepository: CoreDataRepository {
             category.title = newTitle.trimmingCharacters(in: .whitespacesAndNewlines)
         }
         
-        if let newEmoji {
-            category.emoji = newEmoji
-        }
+        category.emoji = newEmoji
         
         if let newColor {
             category.color = newColor
